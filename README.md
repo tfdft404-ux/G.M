@@ -85,6 +85,14 @@ footer{padding:24px 0;border-top:1px solid #e2e8f0;color:#475569}
 .mobileMenu{display:none;position:fixed;inset:0;background:#ffffff;z-index:60;padding:18px}
 .mobileMenu.open{display:block}
 .mobileMenu a{display:block;padding:14px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-weight:600}
+  /* Mobile bottom tab bar */
+@media(max-width:640px){
+  body{padding-bottom:74px} /* keep content above the tab bar */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#ffffff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;z-index:80}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#475569;font-weight:600}
+  .tabbar a .icon{font-size:18px;line-height:1}
+  .tabbar a.active{color:var(--brand)}
+}
 
   </style>
   <script type="application/ld+json">
@@ -99,7 +107,7 @@ footer{padding:24px 0;border-top:1px solid #e2e8f0;color:#475569}
   </script>
 </head>
 <body>
-<script>
+  <script>
 (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="rSlLptONm60SHsnNp_rdx";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
 </script>
   <header>
@@ -131,7 +139,7 @@ footer{padding:24px 0;border-top:1px solid #e2e8f0;color:#475569}
     <script>
       function mclose(){document.getElementById('mnav').classList.remove('open');}
     </script>
-  </header>  <main>
+  </header>  <main id="home">
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -255,7 +263,12 @@ footer{padding:24px 0;border-top:1px solid #e2e8f0;color:#475569}
       <p>© <span id="y"></span> G.M. Business. All rights reserved.</p>
       <p class="muted">Built with ❤️ on GitHub Pages.</p>
     </div>
-  </footer>  <script>
+  </footer>  <!-- Mobile Bottom Tab Bar -->  <nav class="tabbar" role="navigation" aria-label="Mobile tabs">
+    <a href="#home" data-target="home" class="active"><span class="icon">🏠</span>Home</a>
+    <a href="#services" data-target="services"><span class="icon">🧰</span>Services</a>
+    <a href="#about" data-target="about"><span class="icon">👥</span>About</a>
+    <a href="#contact" data-target="contact"><span class="icon">✉️</span>Contact</a>
+  </nav>  <script>
     document.getElementById('y').textContent = new Date().getFullYear();
   </script></body>
 </html>
